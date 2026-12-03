@@ -306,7 +306,7 @@ document.getElementById('formEstudiante').addEventListener('submit',function(e){
 function actualizarEstudiantes(){
  document.getElementById('totalEstudiantes').textContent=estudiantes.length;
  document.getElementById('listaEstudiantes').innerHTML=estudiantes.map(e=>
- <tr><td>${escapar(e.nombre)}</td><td>${escapar(e.documento)}</td><td>${escapar(e.estado)}</td></tr>
+"<tr><td>" + escapar(e.nombre) + "</td><td>" + escapar(e.documento) + "</td><td>" + escapar(e.estado) + "</td></tr>"
  ).join('');
 }
 
