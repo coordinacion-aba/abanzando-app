@@ -1,348 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABANZANDO | Administración</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1767b5">
+<title>ABANZANDO | Gestión administrativa</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f2f6fa;
- color:#263746;
-}
-header{
- background:#167db5;
- color:white;
- padding:22px;
-}
-header h1{margin:0;font-size:26px}
-header p{margin:6px 0 0;font-size:13px}
-.layout{display:flex;min-height:calc(100vh - 90px)}
-nav{
- width:225px;
- background:#173c59;
- padding:15px 10px;
-}
-nav button{
- display:block;
- width:100%;
- border:0;
- padding:14px;
- margin-bottom:5px;
- background:transparent;
- color:white;
- text-align:left;
- border-radius:7px;
- cursor:pointer;
- font-size:15px;
-}
-nav button:hover,nav button.active{background:#167db5}
-main{flex:1;padding:25px;min-width:0}
-h2{color:#167db5}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
- gap:15px;
-}
-.card{
- background:white;
- padding:20px;
- border-radius:10px;
- box-shadow:0 2px 8px #00000010;
-}
-.card h3{font-size:14px;color:#65798a}
-.number{font-size:30px;font-weight:bold;color:#167db5}
-.panel{
- background:white;
- padding:22px;
- margin-top:20px;
- border-radius:10px;
-}
-input,select,textarea{
- width:100%;
- padding:11px;
- border:1px solid #ccd7df;
- border-radius:6px;
- margin:7px 0 15px;
- font-size:14px;
-}
-label{font-weight:bold;font-size:13px}
-.primary{
- background:#167db5;
- color:white;
- border:0;
- padding:12px 20px;
- border-radius:6px;
- cursor:pointer;
-}
-.secondary{
- background:#e8f1f7;
- color:#167db5;
- border:0;
- padding:10px;
- border-radius:6px;
- cursor:pointer;
-}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{padding:12px;text-align:left;border-bottom:1px solid #e4eaf0;font-size:13px}
-th{background:#edf5fa}
-.hidden{display:none}
-.notice{color:#687b89;font-size:13px}
-@media(max-width:650px){
- .layout{display:block}
- nav{width:100%;display:flex;overflow-x:auto;gap:5px}
- nav button{min-width:115px;text-align:center;font-size:12px}
- main{padding:15px}
-}
-</style>
-</head>
-
+:root{--blue:#1767b5;--dark:#123f70;--nav:#173c64;--bg:#f3f6fa;--text:#243447;--muted:#68788a;--line:#dfe6ee;--green:#16845b;--red:#c43d4b;--shadow:0 8px 24px rgba(25,55,90,.08)}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:linear-gradient(115deg,var(--dark),var(--blue));color:#fff;padding:19px 25px;display:flex;justify-content:space-between;align-items:center;gap:15px}.top h1{font-size:25px;margin:0}.top p{font-size:13px;margin:5px 0 0}.layout{display:flex;min-height:calc(100vh - 80px)}aside{width:230px;flex:0 0 230px;background:var(--nav);padding:15px 11px}.nav{width:100%;border:0;background:none;color:#eaf2fb;text-align:left;padding:12px;border-radius:8px;margin:3px 0;font-size:14px}.nav:hover,.nav.active{background:#2b659e}.nav span{display:inline-block;width:25px}.main{padding:24px;max-width:1500px;width:100%;margin:auto;min-width:0}.head{margin-bottom:18px}.head h2{margin:0 0 5px;font-size:25px}.head p,.muted{color:var(--muted);font-size:13px}.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:18px;margin-bottom:17px}.panel h3{margin:0 0 15px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}.stat .lbl{color:var(--muted);font-size:13px}.stat .num{font-size:29px;font-weight:bold;color:var(--dark);margin-top:7px}.two{display:grid;grid-template-columns:minmax(270px,.85fr) minmax(0,1.5fr);gap:16px;align-items:start}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:5px}.full{grid-column:1/-1}label{font-size:12px;font-weight:bold;color:#526477}input,select,textarea{border:1px solid #cfd9e4;border-radius:8px;padding:10px;background:#fff;min-height:39px;width:100%;color:var(--text)}textarea{min-height:70px}.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--blue);color:white;font-weight:bold;font-size:13px}.btn.secondary{background:#e9eff6;color:#29445f}.btn.danger{background:var(--red)}.btn.small{padding:6px 8px;font-size:11px}.actions,.toolbar,.quick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:13px}.toolbar{justify-content:space-between;margin:0 0 12px}.toolbar input{max-width:300px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;min-width:610px}th,td{padding:10px;text-align:left;border-bottom:1px solid #edf1f5;font-size:12px}th{background:#f6f8fb;color:#526477;font-size:10px;text-transform:uppercase}tr:last-child td{border:0}.empty{text-align:center;color:var(--muted);padding:22px}.pill{display:inline-block;border-radius:20px;padding:4px 8px;background:#eaf2fb;color:#245b91;font-size:10px;font-weight:bold}.ok{background:#e6f5ee;color:#16734f}.warn{background:#fff3dc;color:#8c5b06}.off{background:#fbeaec;color:#a52f3c}.notice{background:#eef6ff;border:1px solid #cfe3f7;border-radius:9px;padding:13px;color:#315b80;font-size:13px;line-height:1.5;margin-bottom:17px}.page.hidden{display:none}.footer{text-align:center;color:#8190a0;font-size:11px;padding:10px}.quick .btn{background:#eaf2fb;color:#245b91}.hidden{display:none!important}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:680px){.top{align-items:flex-start;flex-direction:column;padding:15px}.layout{display:block}aside{width:100%;display:grid;grid-template-columns:repeat(3,1fr);padding:7px;gap:2px}.nav{text-align:center;font-size:11px;padding:9px 3px}.nav span{display:block;width:auto;margin-bottom:3px}.main{padding:15px 10px}.fields{grid-template-columns:1fr}.full{grid-column:auto}.head h2{font-size:21px}.stat{padding:12px}.stat .num{font-size:24px}}
+</style></head>
 <body>
-
-<header>
-<h1>ABANZANDO</h1>
-<p>Sistema de gestión administrativa</p>
-</header>
-
-<div class="layout">
-
-<nav id="menu">
-<button class="active" onclick="mostrar('inicio',this)">🏠 Inicio</button>
-<button onclick="mostrar('estudiantes',this)">👨‍🎓 Estudiantes</button>
-<button onclick="mostrar('trabajadores',this)">👥 Trabajadores</button>
-<button onclick="mostrar('matriculas',this)">📋 Matrículas</button>
-<button onclick="mostrar('pagos',this)">💰 Pagos</button>
-<button onclick="mostrar('seguros',this)">🛡️ Seguros</button>
-<button onclick="mostrar('reportes',this)">📊 Reportes</button>
-<button onclick="mostrar('configuracion',this)">⚙️ Configuración</button>
-</nav>
-
-<main>
-
-<section id="inicio">
-<h2>Panel principal</h2>
-<p>Bienvenido al sistema administrativo de ABANZANDO.</p>
-
-<div class="cards">
-<div class="card">
-<h3>Estudiantes registrados</h3>
-<div class="number" id="totalEstudiantes">0</div>
-</div>
-<div class="card">
-<h3>Trabajadores registrados</h3>
-<div class="number" id="totalTrabajadores">0</div>
-</div>
-<div class="card">
-<h3>Módulos disponibles</h3>
-<div class="number">8</div>
-</div>
-</div>
-
-<div class="panel">
-<h3>Administración ABANZANDO</h3>
-<p>Desde este espacio podrás gestionar los procesos administrativos del centro.</p>
-<p class="notice">Selecciona un módulo en el menú para comenzar.</p>
-</div>
-</section>
-
-<section id="estudiantes" class="hidden">
-<h2>Gestión de estudiantes</h2>
-<div class="panel">
-<h3>Registrar estudiante</h3>
-<form id="formEstudiante">
-<label>Nombre completo</label>
-<input id="nombreEst" required placeholder="Nombre y apellidos">
-
-<label>Documento de identidad</label>
-<input id="documentoEst" placeholder="Número de documento">
-
-<label>Fecha de nacimiento</label>
-<input id="fechaEst" type="date">
-
-<label>Edad</label>
-<input id="edadEst" type="number" min="0">
-
-<label>Nombre del acudiente</label>
-<input id="acudienteEst">
-
-<label>Teléfono de contacto</label>
-<input id="telefonoEst">
-
-<label>Estado</label>
-<select id="estadoEst">
-<option>Activo</option>
-<option>Retirado</option>
-</select>
-
-<button class="primary" type="submit">Registrar estudiante</button>
-</form>
-</div>
-
-<div class="panel">
-<h3>Listado de estudiantes</h3>
-<input id="buscarEst" placeholder="Buscar estudiante..." oninput="buscarEstudiante()">
-<table>
-<thead><tr><th>Nombre</th><th>Documento</th><th>Estado</th></tr></thead>
-<tbody id="listaEstudiantes"></tbody>
-</table>
-</div>
-</section>
-
-<section id="trabajadores" class="hidden">
-<h2>Gestión de trabajadores</h2>
-<div class="panel">
-<h3>Registrar trabajador</h3>
-<form id="formTrabajador">
-<label>Nombre completo</label>
-<input id="nombreTrab" required>
-
-<label>Documento</label>
-<input id="documentoTrab">
-
-<label>Cargo</label>
-<input id="cargoTrab" placeholder="Ej. Terapeuta ABA">
-
-<label>Teléfono</label>
-<input id="telefonoTrab">
-
-<label>Correo electrónico</label>
-<input id="correoTrab" type="email">
-
-<label>Estado laboral</label>
-<select id="estadoTrab">
-<option>Activo</option>
-<option>Inactivo</option>
-</select>
-
-<button class="primary" type="submit">Registrar trabajador</button>
-</form>
-</div>
-<div class="panel">
-<h3>Listado de trabajadores</h3>
-<table>
-<thead><tr><th>Nombre</th><th>Cargo</th><th>Estado</th></tr></thead>
-<tbody id="listaTrabajadores"></tbody>
-</table>
-</div>
-</section>
-
-<section id="matriculas" class="hidden">
-<h2>Matrículas</h2>
-<div class="panel">
-<h3>Gestión de matrículas</h3>
-<p>En este módulo organizaremos los procesos de matrícula, renovación y seguimiento de estudiantes.</p>
-<p class="notice">Módulo pendiente de conexión con el registro de estudiantes.</p>
-</div>
-</section>
-
-<section id="pagos" class="hidden">
-<h2>Pagos</h2>
-<div class="panel">
-<h3>Control administrativo de pagos</h3>
-<p>Espacio destinado al registro y seguimiento de pagos de los servicios del centro.</p>
-<p class="notice">Módulo pendiente de desarrollo.</p>
-</div>
-</section>
-
-<section id="seguros" class="hidden">
-<h2>Seguros</h2>
-<div class="panel">
-<h3>Gestión de seguros</h3>
-<p>Organización de información y seguimiento de seguros de estudiantes y trabajadores.</p>
-<p class="notice">Módulo pendiente de desarrollo.</p>
-</div>
-</section>
-
-<section id="reportes" class="hidden">
-<h2>Reportes</h2>
-<div class="panel">
-<h3>Informes administrativos</h3>
-<p>En este módulo construiremos reportes de estudiantes, trabajadores, matrículas y pagos.</p>
-<p class="notice">Módulo pendiente de desarrollo.</p>
-</div>
-</section>
-
-<section id="configuracion" class="hidden">
-<h2>Configuración</h2>
-<div class="panel">
-<h3>Configuración del sistema</h3>
-<p>Administración de usuarios, permisos y datos institucionales.</p>
-<p class="notice">La autenticación y los permisos se implementarán al conectar la base de datos privada.</p>
-</div>
-</section>
-
-</main>
-</div>
-
+<header class="top"><div><h1 id="brand">ABANZANDO</h1><p>Sistema de gestión administrativa</p></div><button class="btn secondary" id="backupTop">Exportar copia de datos</button></header>
+<div class="layout"><aside aria-label="Menú principal">
+<button class="nav active" data-page="inicio"><span>🏠</span>Inicio</button><button class="nav" data-page="estudiantes"><span>🧒</span>Estudiantes</button><button class="nav" data-page="trabajadores"><span>👥</span>Trabajadores</button><button class="nav" data-page="matriculas"><span>📋</span>Matrículas</button><button class="nav" data-page="pagos"><span>💰</span>Pagos</button><button class="nav" data-page="seguros"><span>🛡️</span>Seguros</button><button class="nav" data-page="reportes"><span>📊</span>Reportes</button><button class="nav" data-page="configuracion"><span>⚙️</span>Configuración</button>
+</aside><main class="main">
+<section id="page-inicio" class="page"><div class="head"><h2>Panel principal</h2><p>Bienvenido al sistema administrativo de ABANZANDO.</p></div><div class="notice"><b>Versión inicial:</b> los registros se guardan en este navegador y dispositivo. No es una base de datos compartida ni un sistema privado. Usa información ficticia mientras se configura la seguridad.</div><div class="grid"><div class="stat"><div class="lbl">Estudiantes registrados</div><div class="num" id="sStudents">0</div></div><div class="stat"><div class="lbl">Trabajadores registrados</div><div class="num" id="sWorkers">0</div></div><div class="stat"><div class="lbl">Matrículas registradas</div><div class="num" id="sEnroll">0</div></div><div class="stat"><div class="lbl">Pagos registrados</div><div class="num" id="sPayments">0</div></div></div><div class="panel"><h3>Accesos rápidos</h3><div class="quick"><button class="btn" data-go="estudiantes">Registrar estudiante</button><button class="btn" data-go="trabajadores">Registrar trabajador</button><button class="btn" data-go="matriculas">Crear matrícula</button><button class="btn" data-go="pagos">Registrar pago</button></div></div><div class="panel"><h3>Actividad reciente</h3><div id="activity" class="muted">Todavía no hay registros.</div></div></section>
+<section id="page-estudiantes" class="page hidden"><div class="head"><h2>Estudiantes</h2><p>Registro y consulta de estudiantes.</p></div><div class="two"><div class="panel"><h3 id="studentTitle">Registrar estudiante</h3><form id="studentForm"><input type="hidden" id="studentId"><div class="fields"><div class="field full"><label>Nombre completo *</label><input id="studentName" required maxlength="120"></div><div class="field"><label>Documento</label><input id="studentDoc" maxlength="40"></div><div class="field"><label>Fecha de nacimiento</label><input id="studentBirth" type="date"></div><div class="field"><label>Edad</label><input id="studentAge" type="number" min="0" max="120"></div><div class="field"><label>Acudiente</label><input id="studentGuardian" maxlength="120"></div><div class="field"><label>Teléfono</label><input id="studentPhone" maxlength="40"></div><div class="field"><label>Estado</label><select id="studentStatus"><option>Activo</option><option>Retirado</option><option>En espera</option></select></div><div class="field full"><label>Observaciones</label><textarea id="studentNotes" maxlength="1000"></textarea></div></div><div class="actions"><button class="btn">Guardar estudiante</button><button class="btn secondary" type="button" id="studentClear">Limpiar</button></div></form></div><div class="panel"><h3>Listado de estudiantes</h3><div class="toolbar"><input id="studentSearch" placeholder="Buscar nombre o documento"><span class="muted" id="studentCount">0 registros</span></div><div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Documento</th><th>Edad</th><th>Acudiente</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="studentRows"></tbody></table></div></div></div></section>
+<section id="page-trabajadores" class="page hidden"><div class="head"><h2>Trabajadores</h2><p>Registro del equipo humano.</p></div><div class="two"><div class="panel"><h3 id="workerTitle">Registrar trabajador</h3><form id="workerForm"><input type="hidden" id="workerId"><div class="fields"><div class="field full"><label>Nombre completo *</label><input id="workerName" required maxlength="120"></div><div class="field"><label>Documento</label><input id="workerDoc" maxlength="40"></div><div class="field"><label>Cargo</label><input id="workerRole" maxlength="100"></div><div class="field"><label>Teléfono</label><input id="workerPhone" maxlength="40"></div><div class="field"><label>Correo</label><input id="workerEmail" type="email" maxlength="120"></div><div class="field"><label>Estado</label><select id="workerStatus"><option>Activo</option><option>Inactivo</option><option>Retirado</option></select></div></div><div class="actions"><button class="btn">Guardar trabajador</button><button class="btn secondary" type="button" id="workerClear">Limpiar</button></div></form></div><div class="panel"><h3>Listado de trabajadores</h3><div class="toolbar"><input id="workerSearch" placeholder="Buscar nombre, documento o cargo"><span class="muted" id="workerCount">0 registros</span></div><div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Documento</th><th>Cargo</th><th>Teléfono</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="workerRows"></tbody></table></div></div></div></section>
+<section id="page-matriculas" class="page hidden"><div class="head"><h2>Matrículas</h2><p>Asocia estudiantes a programas o servicios.</p></div><div class="panel"><h3 id="enrollTitle">Registrar matrícula</h3><form id="enrollForm"><input type="hidden" id="enrollId"><div class="fields"><div class="field"><label>Estudiante *</label><select id="enrollStudent" required></select></div><div class="field"><label>Programa o servicio *</label><input id="enrollProgram" required maxlength="120"></div><div class="field"><label>Fecha</label><input id="enrollDate" type="date"></div><div class="field"><label>Estado</label><select id="enrollStatus"><option>Activa</option><option>Pendiente</option><option>Finalizada</option><option>Cancelada</option></select></div><div class="field"><label>Valor acordado (COP)</label><input id="enrollFee" type="number" min="0"></div><div class="field"><label>Observaciones</label><input id="enrollNotes" maxlength="250"></div></div><div class="actions"><button class="btn">Guardar matrícula</button><button class="btn secondary" type="button" id="enrollClear">Limpiar</button></div></form></div><div class="panel"><h3>Listado de matrículas</h3><div class="tablewrap"><table><thead><tr><th>Estudiante</th><th>Programa</th><th>Fecha</th><th>Valor</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="enrollRows"></tbody></table></div></div></section>
+<section id="page-pagos" class="page hidden"><div class="head"><h2>Pagos</h2><p>Registro y seguimiento de pagos.</p></div><div class="panel"><h3 id="paymentTitle">Registrar pago</h3><form id="paymentForm"><input type="hidden" id="paymentId"><div class="fields"><div class="field"><label>Estudiante *</label><select id="paymentStudent" required></select></div><div class="field"><label>Fecha</label><input id="paymentDate" type="date"></div><div class="field"><label>Valor (COP) *</label><input id="paymentAmount" type="number" min="1" required></div><div class="field"><label>Concepto</label><input id="paymentConcept" maxlength="120"></div><div class="field"><label>Medio de pago</label><select id="paymentMethod"><option>Transferencia</option><option>Efectivo</option><option>Consignación</option><option>Otro</option></select></div><div class="field"><label>Estado</label><select id="paymentStatus"><option>Pagado</option><option>Pendiente</option><option>Anulado</option></select></div><div class="field full"><label>Observaciones</label><input id="paymentNotes" maxlength="250"></div></div><div class="actions"><button class="btn">Guardar pago</button><button class="btn secondary" type="button" id="paymentClear">Limpiar</button></div></form></div><div class="panel"><h3>Historial de pagos</h3><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Estudiante</th><th>Concepto</th><th>Valor</th><th>Medio</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div></section>
+<section id="page-seguros" class="page hidden"><div class="head"><h2>Seguros</h2><p>Control de cobertura y vigencias.</p></div><div class="panel"><h3 id="insuranceTitle">Registrar seguro</h3><form id="insuranceForm"><input type="hidden" id="insuranceId"><div class="fields"><div class="field"><label>Estudiante *</label><select id="insuranceStudent" required></select></div><div class="field"><label>Aseguradora o entidad</label><input id="insuranceProvider" maxlength="120"></div><div class="field"><label>Número de póliza o afiliación</label><input id="insurancePolicy" maxlength="80"></div><div class="field"><label>Fecha de inicio</label><input id="insuranceStart" type="date"></div><div class="field"><label>Fecha de vencimiento</label><input id="insuranceEnd" type="date"></div><div class="field"><label>Estado</label><select id="insuranceStatus"><option>Vigente</option><option>Pendiente</option><option>Vencido</option></select></div></div><div class="actions"><button class="btn">Guardar seguro</button><button class="btn secondary" type="button" id="insuranceClear">Limpiar</button></div></form></div><div class="panel"><h3>Listado de seguros</h3><div class="tablewrap"><table><thead><tr><th>Estudiante</th><th>Entidad</th><th>Póliza / afiliación</th><th>Vigencia</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="insuranceRows"></tbody></table></div></div></section>
+<section id="page-reportes" class="page hidden"><div class="head"><h2>Reportes</h2><p>Resumen de los registros guardados en este navegador.</p></div><div class="grid"><div class="stat"><div class="lbl">Estudiantes activos</div><div class="num" id="rStudents">0</div></div><div class="stat"><div class="lbl">Trabajadores activos</div><div class="num" id="rWorkers">0</div></div><div class="stat"><div class="lbl">Pagos recibidos</div><div class="num" id="rPaid">0</div></div><div class="stat"><div class="lbl">Total recaudado</div><div class="num" id="rTotal">$0</div></div></div><div class="panel"><h3>Exportar reportes</h3><p class="muted">Descarga los listados para abrirlos en Excel.</p><div class="actions"><button class="btn" id="csvStudents">Estudiantes CSV</button><button class="btn" id="csvWorkers">Trabajadores CSV</button><button class="btn" id="csvPayments">Pagos CSV</button><button class="btn secondary" id="jsonReport">Copia completa JSON</button></div></div></section>
+<section id="page-configuracion" class="page hidden"><div class="head"><h2>Configuración</h2><p>Preferencias básicas y respaldo de información.</p></div><div class="panel"><h3>Datos del centro</h3><form id="settingsForm"><div class="fields"><div class="field"><label>Nombre del centro</label><input id="centerName" maxlength="100"></div><div class="field"><label>Teléfono institucional</label><input id="centerPhone" maxlength="40"></div><div class="field"><label>Correo institucional</label><input id="centerEmail" type="email" maxlength="120"></div></div><div class="actions"><button class="btn">Guardar configuración</button></div></form></div><div class="panel"><h3>Respaldo y restauración</h3><p class="muted">Restaurar una copia reemplaza los datos locales actuales.</p><div class="actions"><button class="btn" id="backupBtn">Descargar respaldo</button><label class="btn secondary" for="restoreFile">Seleccionar respaldo JSON</label><input class="hidden" id="restoreFile" type="file" accept="application/json,.json"></div></div><div class="notice"><b>Privacidad:</b> GitHub Pages publica el sitio web. Esta versión no tiene inicio de sesión ni base de datos privada. Los datos quedan solo en el navegador y dispositivo donde se ingresan. No introduzcas historias clínicas, diagnósticos, documentos reales ni información sensible. Para el uso real se deberá conectar una base de datos segura con autenticación y permisos para los dos administradores.</div></section>
+<div class="footer">ABANZANDO · Versión inicial</div></main></div>
 <script>
-let estudiantes=[];
-let trabajadores=[];
-
-function mostrar(id,boton){
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- document.querySelectorAll('#menu button').forEach(b=>b.classList.remove('active'));
- boton.classList.add('active');
-}
-
-document.getElementById('formEstudiante').addEventListener('submit',function(e){
- e.preventDefault();
-
- const estudiante={
- nombre:document.getElementById('nombreEst').value,
- documento:document.getElementById('documentoEst').value,
- estado:document.getElementById('estadoEst').value
- };
-
- estudiantes.push(estudiante);
- actualizarEstudiantes();
- this.reset();
- alert('Registro agregado a la vista de prueba.');
-});
-
-function actualizarEstudiantes(){
- document.getElementById('totalEstudiantes').textContent=estudiantes.length;
- document.getElementById('listaEstudiantes').innerHTML=estudiantes.map(e=>
-"<tr><td>" + escapar(e.nombre) + "</td><td>" + escapar(e.documento) + "</td><td>" + escapar(e.estado) + "</td></tr>"
- ).join('');
-}
-
-function buscarEstudiante(){
- const q=document.getElementById('buscarEst').value.toLowerCase();
- document.querySelectorAll('#listaEstudiantes tr').forEach(f=>{
- f.style.display=f.textContent.toLowerCase().includes(q)?'':'none';
- });
-}
-
-document.getElementById('formTrabajador').addEventListener('submit',function(e){
- e.preventDefault();
-
- const trabajador={
- nombre:document.getElementById('nombreTrab').value,
- cargo:document.getElementById('cargoTrab').value,
- estado:document.getElementById('estadoTrab').value
- };
-
- trabajadores.push(trabajador);
- document.getElementById('totalTrabajadores').textContent=trabajadores.length;
-
- document.getElementById('listaTrabajadores').innerHTML=trabajadores.map(t=>
- <tr><td>${escapar(t.nombre)}</td><td>${escapar(t.cargo)}</td><td>${escapar(t.estado)}</td></tr>
- ).join('');
-
- this.reset();
- alert('Trabajador agregado a la vista de prueba.');
-});
-
-function escapar(valor){
- return String(valor).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-</script>
-
-</body>
-</html>
+(()=>{'use strict';
+const KEY='abanzando_app_v1';const empty=()=>({students:[],workers:[],enrollments:[],payments:[],insurances:[],settings:{centerName:'ABANZANDO',centerPhone:'',centerEmail:''}});
+let db=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'null');return x?{...empty(),...x,settings:{...empty().settings,...(x.settings||{})}}:empty()}catch(e){return empty()}})();
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),put=(id,x)=>$(id).value=x??'',idgen=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random();
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=x=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(Number(x)||0),today=()=>new Date().toISOString().slice(0,10);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('No se pudieron guardar los datos en este navegador.')}render()}
+function person(id){return db.students.find(x=>x.id===id)?.name||'Estudiante eliminado'}
+function pill(s){let c=['Activo','Activa','Vigente','Pagado'].includes(s)?'ok':['Pendiente','En espera'].includes(s)?'warn':['Retirado','Inactivo','Cancelada','Anulado','Vencido','Finalizada'].includes(s)?'off':'';return `<span class="pill ${c}">${esc(s||'Sin estado')}</span>`}
+function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo(0,0)}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.go)));
+function options(){['enrollStudent','paymentStudent','insuranceStudent'].forEach(id=>{let s=$(id),old=s.value;s.innerHTML='<option value="">Selecciona estudiante</option>'+db.students.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if(db.students.some(x=>x.id===old))s.value=old})}
+function render(){options();$('brand').textContent=db.settings.centerName||'ABANZANDO';$('centerName').value=db.settings.centerName||'';$('centerPhone').value=db.settings.centerPhone||'';$('centerEmail').value=db.settings.centerEmail||'';
+$('sStudents').textContent=db.students.length;$('sWorkers').textContent=db.workers.length;$('sEnroll').textContent=db.enrollments.length;$('sPayments').textContent=db.payments.length;
+let activity=[...db.students.map(x=>({d:x.createdAt,t:'Estudiante registrado: '+x.name})),...db.workers.map(x=>({d:x.createdAt,t:'Trabajador registrado: '+x.name})),...db.payments.map(x=>({d:x.date,t:'Pago: '+person(x.studentId)+' · '+money(x.amount)}))].sort((a,b)=>(b.d||'').localeCompare(a.d||'')).slice(0,6);$('activity').innerHTML=activity.length?'<ul>'+activity.map(x=>`<li>${esc(x.t)} <span class="muted">${esc(x.d||'')}</span></li>`).join('')+'</ul>':'Todavía no hay registros.';
+let q=$('studentSearch').value.toLowerCase(),ss=db.students.filter(x=>(x.name+' '+x.document+' '+x.guardian).toLowerCase().includes(q));$('studentCount').textContent=ss.length+' registros';$('studentRows').innerHTML=ss.length?ss.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.document||'—')}</td><td>${esc(x.age||'—')}</td><td>${esc(x.guardian||'—')}</td><td>${pill(x.status)}</td><td><button class="btn small secondary" data-edit="student" data-id="${esc(x.id)}">Editar</button> <button class="btn small danger" data-del="student" data-id="${esc(x.id)}">Eliminar</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No hay estudiantes.</td></tr>';
+q=$('workerSearch').value.toLowerCase();let ww=db.workers.filter(x=>(x.name+' '+x.document+' '+x.role).toLowerCase().includes(q));$('workerCount').textContent=ww.length+' registros';$('workerRows').innerHTML=ww.length?ww.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.document||'—')}</td><td>${esc(x.role||'—')}</td><td>${esc(x.phone||'—')}</td><td>${pill(x.status)}</td><td><button class="btn small secondary" data-edit="worker" data-id="${esc(x.id)}">Editar</button> <button class="btn small danger" data-del="worker" data-id="${esc(x.id)}">Eliminar</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No hay trabajadores.</td></tr>';
+const table=(arr,cols,kind)=>$(kind+'Rows').innerHTML=arr.length?arr.map(x=>'<tr>'+cols(x)+'</tr>').join(''):`<tr><td colspan="${kind==='payment'?7:6}" class="empty">No hay registros.</td></tr>`;
+table(db.enrollments,x=>`<td>${esc(person(x.studentId))}</td><td>${esc(x.program)}</td><td>${esc(x.date||'—')}</td><td>${money(x.fee)}</td><td>${pill(x.status)}</td><td><button class="btn small secondary" data-edit="enroll" data-id="${esc(x.id)}">Editar</button> <button class="btn small danger" data-del="enroll" data-id="${esc(x.id)}">Eliminar</button></td>`,'enroll');
+table(db.payments,x=>`<td>${esc(x.date||'—')}</td><td>${esc(person(x.studentId))}</td><td>${esc(x.concept||'—')}</td><td>${money(x.amount)}</td><td>${esc(x.method||'—')}</td><td>${pill(x.status)}</td><td><button class="btn small secondary" data-edit="payment" data-id="${esc(x.id)}">Editar</button> <button class="btn small danger" data-del="payment" data-id="${esc(x.id)}">Eliminar</button></td>`,'payment');
+table(db.insurances,x=>`<td>${esc(person(x.studentId))}</td><td>${esc(x.provider||'—')}</td><td>${esc(x.policy||'—')}</td><td>${esc((x.start||'—')+' a '+(x.end||'—'))}</td><td>${pill(x.status)}</td><td><button class="btn small secondary" data-edit="insurance" data-id="${esc(x.id)}">Editar</button> <button class="btn small danger" data-del="insurance" data-id="${esc(x.id)}">Eliminar</button></td>`,'insurance');
+let paid=db.payments.filter(x=>x.status==='Pagado');$('rStudents').textContent=db.students.filter(x=>x.status==='Activo').length;$('rWorkers').textContent=db.workers.filter(x=>x.status==='Activo').length;$('rPaid').textContent=paid.length;$('rTotal').textContent=money(paid.reduce((a,x)=>a+(+x.amount||0),0));}
+function clear(form,titleId,title){$(form).reset();$(form).querySelector('input[type=hidden]').value='';$(titleId).textContent=title}
+function bindForm(form,collection,fields,titleId,title,transform=x=>x){$(form).addEventListener('submit',e=>{e.preventDefault();let id=v(fields.id),obj={};fields.keys.forEach(k=>obj[k]=v(fields.prefix+k[0].toUpperCase()+k.slice(1)));obj=transform(obj);if(fields.required&&fields.required.some(k=>!obj[k])){alert('Completa los campos obligatorios.');return}let idx=db[collection].findIndex(x=>x.id===id);obj.id=id||idgen();if(idx>=0)db[collection][idx]={...db[collection][idx],...obj};else{obj.createdAt=today();db[collection].push(obj)}save();clear(form,titleId,title)})}
+bindForm('studentForm','students',{id:'studentId',prefix:'student',keys:['name','doc','birth','age','guardian','phone','status','notes'],required:['name']},'studentTitle','Registrar estudiante',o=>{o.document=o.doc;delete o.doc;if(o.birth){let b=new Date(o.birth+'T00:00:00'),n=new Date();let age=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))age--;if(age>=0&&age<=120)o.age=String(age)}return o});
+bindForm('workerForm','workers',{id:'workerId',prefix:'worker',keys:['name','doc','role','phone','email','status'],required:['name']},'workerTitle','Registrar trabajador',o=>{o.document=o.doc;delete o.doc;return o});
+bindForm('enrollForm','enrollments',{id:'enrollId',prefix:'enroll',keys:['student','program','date','status','fee','notes'],required:['student','program']},'enrollTitle','Registrar matrícula',o=>{o.studentId=o.student;delete o.student;o.fee=Number(o.fee)||0;o.date=o.date||today();return o});
+bindForm('paymentForm','payments',{id:'paymentId',prefix:'payment',keys:['student','date','amount','concept','method','status','notes'],required:['student','amount']},'paymentTitle','Registrar pago',o=>{o.studentId=o.student;delete o.student;o.amount=Number(o.amount);o.date=o.date||today();if(o.amount<=0)throw new Error('Valor inválido');return o});
+bindForm('insuranceForm','insurances',{id:'insuranceId',prefix:'insurance',keys:['student','provider','policy','start','end','status'],required:['student']},'insuranceTitle','Registrar seguro',o=>{o.studentId=o.student;delete o.student;return o});
+[['studentClear','studentForm','studentTitle','Registrar estudiante'],['workerClear','workerForm','workerTitle','Registrar trabajador'],['enrollClear','enrollForm','enrollTitle','Registrar matrícula'],['paymentClear','paymentForm','paymentTitle','Registrar pago'],['insuranceClear','insuranceForm','insuranceTitle','Registrar seguro']].forEach(([b,f,t,l])=>$(b).addEventListener('click',()=>clear(f,t,l)));
+$('studentSearch').addEventListener('input',render);$('workerSearch').addEventListener('input',render);
+document.addEventListener('click',e=>{let b=e.target.closest('[data-edit],[data-del]');if(!b)return;let kind=b.dataset.edit||b.dataset.del,id=b.dataset.id,collection={student:'students',worker:'workers',enroll:'enrollments',payment:'payments',insurance:'insurances'}[kind],form={student:'studentForm',worker:'workerForm',enroll:'enrollForm',payment:'paymentForm',insurance:'insuranceForm'}[kind],title={student:'studentTitle',worker:'workerTitle',enroll:'enrollTitle',payment:'paymentTitle',insurance:'insuranceTitle'}[kind],label={student:'Editar estudiante',worker:'Editar trabajador',enroll:'Editar matrícula',payment:'Editar pago',insurance:'Editar seguro'}[kind];if(b.dataset.del){if(confirm('¿Eliminar este registro?')){db[collection]=db[collection].filter(x=>x.id!==id);save()}return}let x=db[collection].find(y=>y.id===id);if(!x)return;page({student:'estudiantes',worker:'trabajadores',enroll:'matriculas',payment:'pagos',insurance:'seguros'}[kind]);clear(form,title,label);let map={student:{name:'name',document:'doc',birth:'birth',age:'age',guardian:'guardian',phone:'phone',status:'status',notes:'notes'},worker:{name:'name',document:'doc',role:'role',phone:'phone',email:'email',status:'status'},enroll:{studentId:'student',program:'program',date:'date',status:'status',fee:'fee',notes:'notes'},payment:{studentId:'student',date:'date',amount:'amount',concept:'concept',method:'method',status:'status',notes:'notes'},insurance:{studentId:'student',provider:'provider',policy:'policy',start:'start',end:'end',status:'status'}}[kind];put(kind+'Id',x.id);Object.entries(map).forEach(([k,f])=>put(kind+f[0].toUpperCase()+f.slice(1),x[k]));});
+$('settingsForm').addEventListener('submit',e=>{e.preventDefault();db.settings={centerName:v('centerName')||'ABANZANDO',centerPhone:v('centerPhone'),centerEmail:v('centerEmail')};save();alert('Configuración guardada.')});
+function download(name,content,type){let url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}function backup(){download('respaldo-abanzando-'+today()+'.json',JSON.stringify(db,null,2),'application/json')}
+$('backupTop').addEventListener('click',backup);$('backupBtn').addEventListener('click',backup);$('jsonReport').addEventListener('click',backup);
+function csv(name,heads,rows){let q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';download(name,'\uFEFF'+[heads,...rows].map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8')}
+$('csvStudents').addEventListener('click',()=>csv('estudiantes.csv',['Nombre','Documento','Nacimiento','Edad','Acudiente','Teléfono','Estado'],db.students.map(x=>[x.name,x.document,x.birth,x.age,x.guardian,x.phone,x.status])));$('csvWorkers').addEventListener('click',()=>csv('trabajadores.csv',['Nombre','Documento','Cargo','Teléfono','Correo','Estado'],db.workers.map(x=>[x.name,x.document,x.role,x.phone,x.email,x.status])));$('csvPayments').addEventListener('click',()=>csv('pagos.csv',['Fecha','Estudiante','Concepto','Valor','Medio','Estado'],db.payments.map(x=>[x.date,person(x.studentId),x.concept,x.amount,x.method,x.status])));
+$('restoreFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.students)||!Array.isArray(x.workers)||!Array.isArray(x.enrollments)||!Array.isArray(x.payments)||!Array.isArray(x.insurances))throw 0;if(confirm('La restauración reemplazará los datos locales. ¿Continuar?')){db={...empty(),...x,settings:{...empty().settings,...x.settings}};save();alert('Respaldo restaurado.')}}catch(err){alert('El archivo no es un respaldo válido de ABANZANDO.')}e.target.value=''});
+render();
+})();
+</script></body></html>
